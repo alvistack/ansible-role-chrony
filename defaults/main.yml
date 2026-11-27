@@ -36,6 +36,17 @@ chrony_driftfile: "{{ _chrony_driftfile }}"
 # Log files location.
 chrony_logdir: "{{ _chrony_logdir }}"
 
+# Maximum root distance of a source to be acceptable for synchronisation
+# of the clock.
+chrony_maxdistance: "3"
+
+# Stop bad estimates upsetting machine clock.
+chrony_maxupdateskew: "100.0"
+
+# Step the system clock instead of slewing it if the adjustment is larger than
+# one second, but only in the first three clock updates.
+chrony_makestep: "1 3"
+
 # The chronyd(8) daemon implements a general purpose address/mask based
 # restriction list.
 chrony_access_control_commands: []
